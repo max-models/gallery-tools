@@ -1,0 +1,18 @@
+# The example gallery of gallery-tools: two example studies used by the tests and docs.
+site:
+  title: gallery-tools
+  description: Galleries of computational studies, with cached results and honest status boxes.
+  owner: max-models
+  repo: gallery-tools
+
+# The distributions whose versions and commits are recorded with each result.
+codes: [numpy, matplotlib]
+
+# Codes in private repositories: a public study must not use them.
+private_codes: []
+
+# Extra keys of study.yml, shown as rows of the study's table.
+fields:
+  level:
+    label: Level
+    default: introductory

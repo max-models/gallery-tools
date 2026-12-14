@@ -1,0 +1,22 @@
+---
+title: gallery-tools
+description: Galleries of computational studies, with cached results and honest status boxes.
+---
+
+A gallery is a repository of **studies**: complete, standalone scripts that use the codes of a
+project, each with its result cached and a status box that says what it verifies and what it
+does not. This repository holds the tools that run a gallery, and the example gallery used to test
+and document them:
+
+- `gallery check`: every `study.yml` is complete, and the studies meet the publication rules;
+- `gallery build`: the Studies pages of the site, from the cached results (a simulation runs
+  only when its result is not cached, or when asked for).
+
+A gallery holds public studies and is edited directly: verification, method demonstrations and
+examples can go in at once, novel results once their preprint is out. Private work stays in a
+separate studies repository and is copied into the gallery when it is ready to publish.
+
+- [Starting a gallery](/gallery-tools/guides/new-gallery/)
+- [Adding a study](/gallery-tools/guides/studies/)
+- [Publishing studies](/gallery-tools/guides/publishing/)
+- [The example study](/gallery-tools/studies/exponential-decay/)
