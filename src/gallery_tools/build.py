@@ -295,7 +295,7 @@ class Site:
         self.content = gallery.content
         self.studies = gallery.content / "studies"
         self.public = gallery.docs / "public" / "studies"
-        theme = gallery.docs / "node_modules" / "@max-models" / "starlight-theme"
+        theme = gallery.docs / "node_modules" / "@max-models" / "maxpages"
         if (theme / "tools").is_dir() and str(theme / "tools") not in sys.path:
             sys.path.insert(0, str(theme / "tools"))
 
@@ -430,7 +430,7 @@ def run_part(
     return [*lines, ""]
 
 
-PLOTLY_FIGURE = "import PlotlyFigure from '@max-models/starlight-theme/components/PlotlyFigure.astro';"
+PLOTLY_FIGURE = "import PlotlyFigure from '@max-models/maxpages/components/PlotlyFigure.astro';"
 
 
 def figure_tag(site: Site, study: Study, written: web_figures.Written, alt: str) -> str:
@@ -573,7 +573,7 @@ def build_study(
     print(f"[studies] {study.stem} -> {site.studies / study.slug}.mdx")
 
 
-GALLERY_GRID = "import GalleryGrid from '@max-models/starlight-theme/components/GalleryGrid.astro';"
+GALLERY_GRID = "import GalleryGrid from '@max-models/maxpages/components/GalleryGrid.astro';"
 
 
 def thumbnail(site: Site, study: Study) -> dict[str, str] | None:
