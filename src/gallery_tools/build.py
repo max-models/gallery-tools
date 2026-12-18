@@ -430,7 +430,9 @@ def run_part(
     return [*lines, ""]
 
 
-PLOTLY_FIGURE = "import PlotlyFigure from '@max-models/maxpages/components/PlotlyFigure.astro';"
+PLOTLY_FIGURE = (
+    "import PlotlyFigure from '@max-models/maxpages/components/PlotlyFigure.astro';"
+)
 
 
 def figure_tag(site: Site, study: Study, written: web_figures.Written, alt: str) -> str:
@@ -573,7 +575,9 @@ def build_study(
     print(f"[studies] {study.stem} -> {site.studies / study.slug}.mdx")
 
 
-GALLERY_GRID = "import GalleryGrid from '@max-models/maxpages/components/GalleryGrid.astro';"
+GALLERY_GRID = (
+    "import GalleryGrid from '@max-models/maxpages/components/GalleryGrid.astro';"
+)
 
 
 def thumbnail(site: Site, study: Study) -> dict[str, str] | None:
