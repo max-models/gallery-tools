@@ -1,6 +1,6 @@
 ---
 title: Cataloguing studies
-description: A catalogue of private studies: study.yml metadata, catalogue.json and generated README tables.
+description: "A catalogue of private studies: study.yml metadata, catalogue.json and generated README tables."
 ---
 
 A private studies repository keeps its studies in collections and topics instead of building a
