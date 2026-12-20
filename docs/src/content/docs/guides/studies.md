@@ -183,6 +183,7 @@ external_codes:              # codes outside Python, written by hand
   SAPIC: v0.3.0 @ 1a2b3c4
 docs_preset: full            # the preset the page shows
 runtime: about 3 minutes
+papers: [key, key]           # keys of the papers of the private resources repository
 status: >-                   # what it verifies and what it does not, honestly
   Not a verification: ...
 figures:                     # captions, in the order plot draws the figures, for
@@ -194,7 +195,9 @@ stub: false                  # announced, not yet run: no simulate and plot need
 ```
 
 The keys a gallery adds (in the example gallery: `level`) are declared under `fields` in
-`gallery.yml`, with the label of their row in the table of the page.
+`gallery.yml`, with the label of their row in the table of the page. A private studies repository
+groups its studies into a catalogue instead; see
+[Cataloguing studies](/gallery-tools/guides/catalogue/).
 
 The kinds:
 

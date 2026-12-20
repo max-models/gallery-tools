@@ -37,6 +37,7 @@ REQUIRED = ("category", "kind", "codes", "status")
 OPTIONAL = (
     "title",
     "summary",
+    "papers",
     "preprint",
     "external_codes",
     "docs_preset",
@@ -226,6 +227,9 @@ class Study:
             out.append(f"kind {self.kind!r} is not one of {sorted(KINDS)}")
         if not isinstance(self.meta.get("codes", []), list):
             out.append("codes must be a list")
+        papers = self.meta.get("papers", [])
+        if not isinstance(papers, list) or not all(isinstance(p, str) for p in papers):
+            out.append("study.yml: `papers` must be a list of paper keys")
         listed = self.meta.get("sources") or []
         if not isinstance(listed, list):
             out.append("study.yml: `sources` must be a list of files of the study")

@@ -19,6 +19,7 @@ export default defineDocs({
 				{ label: 'Starting a gallery', slug: 'guides/new-gallery' },
 				{ label: 'Adding a study', slug: 'guides/studies' },
 				{ label: 'Publishing studies', slug: 'guides/publishing' },
+				{ label: 'Cataloguing studies', slug: 'guides/catalogue' },
 			],
 		},
 		{
