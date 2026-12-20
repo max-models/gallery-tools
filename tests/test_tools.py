@@ -154,6 +154,7 @@ def test_problems(gallery):
         kind="novel",
         codes="numpy",
         unknown=1,
+        papers="not a list",
         figures=None,
     )
     meta = yaml.safe_load((folder / "study.yml").read_text())
@@ -166,6 +167,7 @@ def test_problems(gallery):
         "unknown keys ['unknown']",
         "kind 'novel'",
         "codes must be a list",
+        "`papers` must be a list of paper keys",
         "'smoke' preset",
         "docs_preset 'full'",
         "figures",

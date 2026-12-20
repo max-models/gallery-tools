@@ -34,6 +34,21 @@ def _list(args: argparse.Namespace) -> int:
     return 0
 
 
+def _catalogue(args: argparse.Namespace) -> int:
+    """Check the metadata, and write or check the catalogue index and README tables."""
+    from gallery_tools.catalogue import audit, write
+    from gallery_tools.catalogue import load as load_catalogue
+
+    catalogue = load_catalogue(args.root)
+    entries, problems = audit(catalogue)
+    if not problems:
+        problems = write(catalogue, entries, check=args.check)
+    for problem in problems:
+        print(problem)
+    print(f"{len(entries)} studies, {len(problems)} problems")
+    return 1 if problems else 0
+
+
 def _build(args: argparse.Namespace) -> int:
     """Build the Studies pages."""
     from gallery_tools.build import build
@@ -62,6 +77,17 @@ def main(argv: list[str] | None = None) -> int:
 
     listing = sub.add_parser("list", help="list the studies")
     listing.set_defaults(func=_list)
+
+    catalogue = sub.add_parser(
+        "catalogue",
+        help="check study.yml and write the catalogue index and README tables",
+    )
+    catalogue.add_argument(
+        "--check",
+        action="store_true",
+        help="report stale catalogue.json or README tables instead of writing them",
+    )
+    catalogue.set_defaults(func=_catalogue)
 
     build = sub.add_parser("build", help="build the Studies pages (cache first)")
     build.add_argument("stems", nargs="*", help="studies to build (default: all)")
