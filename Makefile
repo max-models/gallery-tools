@@ -17,10 +17,8 @@ test:  ## the checks, the tools' tests and every study in its smoke preset
 	uv run gallery check
 	uv run pytest --cov=gallery_tools --cov-report=term-missing
 
-lint:  ## ruff and ssort
-	uv run ruff check .
-	uv run ruff format --check .
-	uvx ssort --check --diff .
+lint:  ## the pre-commit hooks on every file, as in CI
+	uvx pre-commit run --all-files
 
 docs-install:  ## the npm packages of the site
 	cd docs && npm ci
