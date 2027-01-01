@@ -718,14 +718,15 @@ def build(
         shutil.rmtree(site.studies, ignore_errors=True)
         shutil.rmtree(site.public, ignore_errors=True)
     selected = [s for s in studies if not stems or s.stem in stems]
-    for study in selected:
-        build_study(
-            site,
-            study,
-            preset=preset,
-            rerun=rerun_all or study.stem in (rerun or []),
-            cached_only=cached_only,
-        )
+    with web_figures.shared_browser():
+        for study in selected:
+            build_study(
+                site,
+                study,
+                preset=preset,
+                rerun=rerun_all or study.stem in (rerun or []),
+                cached_only=cached_only,
+            )
     intro_file = gallery.root / "docs" / "studies-intro.md"
     intro = intro_file.read_text().strip() if intro_file.exists() else ""
     write_index(site, studies, intro)
