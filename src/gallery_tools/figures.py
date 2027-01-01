@@ -16,7 +16,9 @@ as a picture, ``plot-<n>.png``, as before, with a warning in the build.
 
 from __future__ import annotations
 
+import contextlib
 import warnings
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -94,6 +96,34 @@ def to_plotly(item: Any):
     if _is_animation(item):
         return animation_to_plotly(item, strict=True)
     return convert(item, strict=True)
+
+
+@contextlib.contextmanager
+def shared_browser() -> Iterator[None]:
+    """Draw all pictures of web figures inside this block in one browser.
+
+    Plotly's pictures are drawn by kaleido, which otherwise starts a browser for every
+    picture. Without kaleido, or without its browser, the block runs as it would alone.
+    """
+    try:
+        import kaleido
+        import plotly.io as pio
+
+        # Plotly passes its own plotly.js with each picture, which a running server ignores
+        defaults = pio.defaults
+        options = {"plotlyjs": defaults.plotlyjs, "mathjax": defaults.mathjax}
+        kaleido.start_sync_server(
+            silence_warnings=True, **{k: v for k, v in options.items() if v}
+        )
+    except Exception:  # noqa: BLE001  (kaleido or its browser missing)
+        yield
+        return
+    try:
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", "The kopts argument is ignored")
+            yield
+    finally:
+        kaleido.stop_sync_server(silence_warnings=True)
 
 
 @dataclass
